@@ -1,0 +1,76 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(26, 27, 38, 0.95);
+    border-radius: 15px;
+    color: #c0caf5;
+}
+
+#custom-launcher, #window, #cpu, #memory, #disk, 
+#workspaces, #network, #backlight, #pulseaudio, 
+#battery, #clock, #custom-power {
+    background: #222330;
+    margin: 6px 4px;
+    padding: 0px 12px;
+    border-radius: 18px;
+    font-weight: bold;
+}
+
+#custom-launcher {
+    background: transparent;
+    font-size: 18px;
+    color: #7dcfff;
+}
+
+#window {
+    color: #7aa2f7;
+    background: #1a1b26;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #565f89;
+}
+
+#workspaces button.active {
+    color: #e0af68;
+    background: #2f334d;
+    border-radius: 18px;
+}
+
+#network { color: #e0af68; }
+#backlight { color: #bb9af7; }
+#pulseaudio { color: #7aa2f7; }
+
+/* Selector para el Micrófono */
+#pulseaudio.microphone {
+    color: #bb9af7;
+}
+
+#battery { color: #9ece6a; }
+
+#battery.critical:not(.charging) {
+    background-color: #f7768e;
+    color: #1a1b26;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#custom-power {
+    background: transparent;
+    font-size: 16px;
+    color: #f7768e;
+}
+
+@keyframes blink {
+    to { background-color: #222330; color: #f7768e; }
+}

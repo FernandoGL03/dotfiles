@@ -1,0 +1,113 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "width": 1430,
+    "margin-top": 10,
+    "margin-bottom": 0,
+
+    "modules-left": ["custom/launcher", "hyprland/window", "cpu", "memory", "disk"],
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": ["network", "backlight", "pulseaudio", "pulseaudio#microphone", "battery", "clock", "custom/power"],
+
+    "custom/launcher": {
+        "format": " ",
+        "on-click": "rofi -show drun",
+        "on-click-right": "killall rofi"
+    },
+
+    "hyprland/window": {
+        "format": " <span color='#7aa2f7'>󰣆</span> {title}",
+        "max-length": 30,
+        "separate-outputs": true,
+        "rewrite": {
+            "": "Escritorio",
+            "(.*)Brave(.*)": "󰖟 Brave",
+            "(.*)Discord(.*)": "󰙯 Discord",
+            "(.*)Spotify(.*)": " Spotify",
+            "(.*)OBS(.*)": "󱜠 OBS Studio",
+            "(.*)Code(.*)": "󰨞 VS Code",
+            "(.*)kitty(.*)": " Terminal"
+        }
+    },
+
+    "cpu": {
+        "interval": 10,
+        "format": "<span color='#f7768e'> </span> {usage}%"
+    },
+
+    "memory": {
+        "interval": 30,
+        "format": "<span color='#7dcfff'> </span> {used}GiB"
+    },
+
+    "disk": {
+        "format": "<span color='#e0af68'> </span> {percentage_used}%",
+        "interval": 60
+    },
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "on-click": "activate",
+        "all-outputs": true,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "󰖟", // Icono de Brave
+            "2": "󰨞",
+            "3": "",
+            "4": "󰙯",
+            "5": "",
+            "active": "󰮯",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "1": [], "2": [], "3": [], "4": [], "5": []
+        }
+    },
+
+    "network": {
+        "format-wifi": "<span color='#9ece6a'> </span> {essid}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰖪",
+        // Usando Kitty con título específico para la regla de Hyprland
+        "on-click": "kitty --title nmtui -e nmtui", 
+        "tooltip-format": "{ifname} via {gwaddr} "
+    },
+
+    "backlight": {
+        "format": "<span color='#bb9af7'>󰃠</span> {percent}%",
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "pulseaudio": {
+        "format": "<span color='#7aa2f7'>{icon}</span> {volume}%",
+        "format-muted": "<span color='#f7768e'> </span> Mute",
+        "format-icons": { "default": ["", "", ""] },
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    },
+
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "format-source": "<span color='#bb9af7'></span> {volume}%",
+        "format-source-muted": "<span color='#f7768e'></span> Mute",
+        "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
+    },
+
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} <span color='#F1F1F1'>{capacity}%</span>",
+        "format-charging": "<span color='#9ece6a'></span> {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+    "clock": {
+        "format": "{:%I:%M %p}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "custom/power": {
+        "format": "<span color='#f7768e'>⏻</span>",
+        "on-click": "wlogout"
+    }
+}
